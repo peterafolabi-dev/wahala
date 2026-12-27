@@ -1,14 +1,12 @@
 {
   "name": "wahala",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "WAHALA. Trouble in a can. A concept drink brand.",
   "scripts": {
     "test": "node --test test/*.test.js",
     "build": "node build.mjs"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Afolabi Peter",
   "license": "ISC",
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.1",
@@ -17,5 +15,6 @@
     "esbuild": "^0.28.2",
     "three": "^0.170.0"
   },
-  "type": "module"
+  "type": "module",
+  "private": true
 }
