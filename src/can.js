@@ -1,7 +1,7 @@
-import * as THREE from 'three';import {qr} from './qr.js';
+import * as THREE from 'three';import {qr} from './qr.js';import {flat} from './gl.js';
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
 // studio light: soft boxes on a dark room, so the metal has something to reflect
-export function studio(R){const e=new THREE.Scene(),box=(x,y,z,w,h,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+export function studio(R){if(flat)return null;const e=new THREE.Scene(),box=(x,y,z,w,h,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
  e.background=new THREE.Color('#8d857e');box(-7,2,4,2.2,11,'#fff',7);box(7.5,1,2,1.5,10,'#fff',5);box(0,9,2,9,4,'#fff',4);box(0,-8,2,10,5,'#ffd9b8',1.2);box(3,3,9,1.6,3,'#fff',2.5);box(0,0,-9,14,8,'#3a3330',1);
  return new THREE.PMREMGenerator(R).fromScene(e,.03).texture}
 const FACE={

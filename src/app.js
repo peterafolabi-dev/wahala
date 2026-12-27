@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import {F} from './data.js';import * as snd from './sound.js';import {initShop,addCan} from './shop.js';import {initViews} from './views.js';import {studio,label,mkPaint,mkCan} from './can.js';import {initStreet} from './street.js';import {initMaker} from './maker.js';import {initWall} from './wall.js';
+import {F} from './data.js';import * as snd from './sound.js';import {initShop,addCan} from './shop.js';import {initViews} from './views.js';import {studio,label,mkPaint,mkCan} from './can.js';import {initStreet} from './street.js';import {initMaker} from './maker.js';import {initWall} from './wall.js';import {renderer} from './gl.js';
 let P=0,opened=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let hold=false,cur=0,heat=0,busy=false,spin=0,spinV=0,shake=0;
 /* ---------- scene ---------- */
-const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
+const cv=$('#gl'),R=renderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
 R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1.2;
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,1,.1,80);C.position.set(0,0,15);
 S.environment=studio(R);
@@ -30,7 +30,7 @@ const spots=[[-3.5,1.55,1.4,1.05],[2.75,-1.05,2.2,1.05],[-2.0,.15,3,.62],[2.75,1
 let fruit=[];const bag=new THREE.Group();S.add(bag);
 function dress(i){const f=F[i];paint.map=tex[i]||(tex[i]=label(f));paint.needsUpdate=true;fruit.forEach(o=>bag.remove(o));fruit=(f.group||(f.group=make[f.id]())).map((o,k)=>{o.userData={r:[rnd(-.35,.35),rnd(-.4,.4),rnd(-.25,.25)],p:rnd(0,9),b:0,vx:0,vy:0,ox:0,oy:0};o.rotation.set(k%2?-.9:rnd(-.5,.5),rnd(-.6,.6),rnd(-.7,.7));if(f.id=='rodo'&&k%3==1)o.rotation.set(1.15,.3,.3);if(f.id=='zobo')o.rotation.set(rnd(-.4,.4),rnd(-.5,.5),rnd(0,3));bag.add(o);return o})}
 /* ---------- page ---------- */
-function skinPage(i){const f=F[i],s=document.documentElement.style;for(const k of['bg','deep','ink','pop'])s.setProperty('--'+k,f[k]);$('meta[name=theme-color]').content=f.bg;$('#name').textContent=f.name;$('#line').textContent=f.line;$('#side').innerHTML=f.side.map(x=>`<li>${x}</li>`).join('');$('#add b').textContent=f.name;$('#more').href='#'+f.id;$$('.beat').forEach((b,k)=>{b.children[0].textContent=f.beats[k][0];b.children[1].textContent=f.beats[k][1]});$$('.hot i').forEach((e,k)=>e.classList.toggle('on',k<f.heat));$$('.pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}
+function skinPage(i){const f=F[i],s=document.documentElement.style;for(const k of['bg','deep','ink','pop'])s.setProperty('--'+k,f[k]);$('meta[name=theme-color]').content=f.bg;$('#name').textContent=f.name;$('#line').textContent=f.line;$('#flat').src=f.img;$('#side').innerHTML=f.side.map(x=>`<li>${x}</li>`).join('');$('#add b').textContent=f.name;$('#more').href='#'+f.id;$$('.beat').forEach((b,k)=>{b.children[0].textContent=f.beats[k][0];b.children[1].textContent=f.beats[k][1]});$$('.hot i').forEach((e,k)=>e.classList.toggle('on',k<f.heat));$$('.pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}
 const foam=$('#foam'),fx=foam.getContext('2d');let bubbles=[],phase=0,t0=0,nextI=0;
 function burst(i){if(busy)return;busy=true;nextI=i;heat=0;const w=foam.width=innerWidth,h=foam.height=innerHeight,n=still?0:150;bubbles=Array.from({length:n},(_,k)=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random());return{x:w/2+Math.cos(a)*d*w*.72,y:h*.42+Math.sin(a)*d*h*.75,r:rnd(.09,.24)*Math.max(w,h)*.62,s:d*.34+rnd(0,.1),c:k%5?'#fff6e6':'#ffe9c6'}}).sort((a,b)=>a.s-b.s);phase=1;t0=0;foam.style.display='block';snd.pop();if(navigator.vibrate)navigator.vibrate([30,40,120]);if(still){finish()}}
 function finish(){cur=nextI;dress(cur);skinPage(cur);spinV=.34;phase=2;t0=0;can.userData.drop=1}

@@ -1,5 +1,5 @@
 import * as THREE from 'three';import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {F} from './data.js';import * as snd from './sound.js';import {addCan} from './shop.js';import {qr} from './qr.js';
+import {F} from './data.js';import * as snd from './sound.js';import {addCan} from './shop.js';import {qr} from './qr.js';import {renderer,flat} from './gl.js';
 /** A Lagos street that never ends. It drives itself until you take the wheel. */
 const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),one=a=>a[Math.random()*a.length|0],D='#26050b',L='#fff3df',Y='#ffc21a',LANE=3.3,FAR=165;
 /* every material bends with the road, so the city rolls over the horizon */
@@ -11,11 +11,11 @@ function weld(list){return mergeGeometries(list.map(([g,c,p=[0,0,0],r=[0,0,0],s=
 const person=(x,z,top,leg='#2c3a57',o={})=>{const y=o.y||0,s=['#6b3a1e','#4e2912','#8a5230'][Math.abs(x*7+z*3|0)%3];return[[box(.42,.75,.3,.1),leg,[x,y+.4,z]],[box(.62,.8,.4,.16),top,[x,y+1.1,z]],[ball(.27),s,[x,y+1.78,z]],[box(.15,.62,.17,.06),s,[x-.4,y+(o.wave?1.75:1.08),z],[0,0,o.wave?.5:-.15]],[box(.15,.62,.17,.06),s,[x+.4,y+1.08,z],[0,0,.15]],...(o.tray?[[cyl(.5,.42,.14),'#e8e2d6',[x,y+2.1,z]],[ball(.2,8),'#ff7a08',[x-.15,y+2.28,z]],[ball(.2,8),'#ff7a08',[x+.18,y+2.28,z+.1]]]:[[ball(.28),'#1b0f0c',[x,y+1.86,z-.03],[0,0,0],[1,.75,1]]])]};
 function board(w,h,paint){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';paint(g,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return bent(new THREE.MeshBasicMaterial({map:t}))}
 const words=(t,bg,ink,f='Chango')=>board(512,112,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=ink;g.font=`64px ${f}`;const k=Math.min(1,460/g.measureText(t).width);g.translate(w/2,h/2+4);g.scale(k,1);g.fillText(t,0,0)});
-export function initStreet({label,still}){
+export function initStreet({label,still}){if(flat)return;
  const sec=$('#street'),cv=$('#road');let R,S,C,mat,seen=false,built=false,last=0,raf=0;
  let mode='tour',lane=0,bx=0,dist=0,speed=15,patience=3,got=[],carried=0,next=30,row=0,safe=0,wild=0,shake=0,hornAt=0,world=0,best=0,T=0;try{best=+localStorage.wh_drive||0}catch{}
  let bus,wheels,arm,roof=[],things=[],houses=[],poles=[],props=[],dash,kerb,arch,bill,foam,puffs=[],sky,hemi,pool={},caps=[];
- function build(){built=true;R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.toneMapping=THREE.NoToneMapping;S=new THREE.Scene();C=new THREE.PerspectiveCamera(50,1,.1,220);sky=new THREE.Color(F[0].bg);S.background=sky;S.fog=new THREE.Fog(sky,45,150);hemi=new THREE.HemisphereLight('#fff','#c98a5a',2.1);S.add(hemi);const sun=new THREE.DirectionalLight('#fff3d6',2.5);sun.position.set(-6,10,7);S.add(sun);
+ function build(){built=true;R=renderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.toneMapping=THREE.NoToneMapping;S=new THREE.Scene();C=new THREE.PerspectiveCamera(50,1,.1,220);sky=new THREE.Color(F[0].bg);S.background=sky;S.fog=new THREE.Fog(sky,45,150);hemi=new THREE.HemisphereLight('#fff','#c98a5a',2.1);S.add(hemi);const sun=new THREE.DirectionalLight('#fff3d6',2.5);sun.position.set(-6,10,7);S.add(sun);
   mat=bent(new THREE.MeshLambertMaterial({vertexColors:true}));const M=(l,p)=>{const m=new THREE.Mesh(Array.isArray(l)?weld(l):l,mat);m.frustumCulled=false;(p||S).add(m);return m};
   /* road */
   const strip=(w,x,y,c)=>[new THREE.PlaneGeometry(w,190,1,64),c,[x,y,-78],[-Math.PI/2,0,0]];M([strip(10.6,0,0,'#46343c'),strip(9,-9.8,.24,'#d9b48a'),strip(9,9.8,.24,'#d9b48a'),strip(90,-58,.05,'#b98c62'),strip(90,58,.05,'#b98c62')]);
