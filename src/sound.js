@@ -10,3 +10,7 @@ export const pop=()=>{tone(260,.16,.5,{to:60});hiss(1200,.12,.6,{type:'highpass'
 export const clink=()=>{tone(2100,.22,.12);tone(3170,.16,.08);tone(150,.08,.2,{to:80})};
 export const door=()=>{tone(75,.22,.5,{to:42});hiss(500,.5,.2,{to:180});tone(110,1.6,.05,{type:'sawtooth',to:104,at:.2})};
 export const yes=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,.13,{at:i*.09,type:'triangle'}));
+export const horn=()=>{for(const at of[0,.17]){tone(392,.13,.14,{type:'square',at});tone(494,.13,.12,{type:'square',at})}};
+export const crash=()=>{tone(130,.3,.5,{to:40,type:'triangle'});hiss(900,.35,.5,{to:200,type:'lowpass'});hiss(3800,.18,.2,{at:.04})};
+export const pick=n=>tone([523,587,659,784,880,1047][n%6],.16,.14,{type:'triangle'});
+let eng;export function engine(v){if(!on||!ac)return eng&&(eng.g.gain.value=0);if(!eng){const o=ac.createOscillator(),p=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';p.type='square';f.type='lowpass';f.frequency.value=260;g.gain.value=0;o.connect(f);p.connect(f);f.connect(g).connect(ac.destination);o.start();p.start();eng={o,p,g}}const t=ac.currentTime;eng.g.gain.setTargetAtTime(v?.07:0,t,.1);eng.o.frequency.setTargetAtTime(38+v*42,t,.1);eng.p.frequency.setTargetAtTime(19+v*21,t,.1)}
