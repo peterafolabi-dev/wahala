@@ -8,6 +8,8 @@ A concept drink brand, from the can to the checkout. Designed and built by Afola
 - Tells each flavour's story as you scroll, with a page for Agbalumo, Zobo and Ata Rodo
 - Lets you drive a danfo through an endless 3D Lagos street, picking up cans and dodging goats, potholes and trailers
 - Lets you design your own can in 3D, make a poster of it, and send it to a friend as a link
+- Plays its own advert, filmed live in the 3D street, with a jingle made in code
+- Has five print posters and a QR code on the back of every can, all pointing at the live site
 - Has a short taste test, a six-can box, delivery prices by Lagos area, and order tracking
 - Has an owner's desk to follow orders, money and cans sold
 - Makes every sound in the browser, with no audio files

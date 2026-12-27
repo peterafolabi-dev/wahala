@@ -13,6 +13,7 @@
     "@fontsource/chango": "^6.0.0",
     "@vercel/blob": "^3.0.1",
     "esbuild": "^0.28.2",
+    "qrcode-generator": "^2.0.4",
     "three": "^0.170.0"
   },
   "type": "module",

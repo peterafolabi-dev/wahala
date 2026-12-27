@@ -1,0 +1,4 @@
+import make from 'qrcode-generator';
+/** Codes point at the site they are shown on. A preview has no public address, so there they open the maker's own site. */
+export const home=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)?location.origin+'/':'https://afolabipeter-dev.vercel.app/';
+export function qr(g,x,y,size,{to='',ink='#26050b',paper='#fff3df',mark}={}){const q=make(0,mark?'H':'M');q.addData(home()+(home().includes('afolabipeter')?'':to));q.make();const n=q.getModuleCount(),m=size/(n+4);g.save();g.fillStyle=paper;g.fillRect(x,y,size,size);g.translate(x+2*m,y+2*m);g.fillStyle=ink;for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(c*m,r*m,m+.6,m+.6);if(mark){const k=n*m*.2;g.translate(n*m/2,n*m/2);g.fillStyle=paper;g.beginPath();g.arc(0,0,k*.62,0,7);g.fill();mark(g,k*.5)}g.restore()}
