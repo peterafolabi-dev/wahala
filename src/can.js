@@ -1,9 +1,9 @@
-import * as THREE from 'three';import {qr} from './qr.js';import {flat} from './gl.js';
+import * as THREE from 'three';import {qr} from './qr.js';import {flat,small} from './gl.js';
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
 // studio light: soft boxes on a dark room, so the metal has something to reflect
-export function studio(R){if(flat)return null;const e=new THREE.Scene(),box=(x,y,z,w,h,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+let light;addEventListener('engineback',()=>light=null,true);export function studio(R){if(flat)return null;if(light)return light;const e=new THREE.Scene(),box=(x,y,z,w,h,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
  e.background=new THREE.Color('#8d857e');box(-7,2,4,2.2,11,'#fff',7);box(7.5,1,2,1.5,10,'#fff',5);box(0,9,2,9,4,'#fff',4);box(0,-8,2,10,5,'#ffd9b8',1.2);box(3,3,9,1.6,3,'#fff',2.5);box(0,0,-9,14,8,'#3a3330',1);
- return new THREE.PMREMGenerator(R).fromScene(e,.03).texture}
+ return light=new THREE.PMREMGenerator(R.real).fromScene(e,.03).texture}
 const FACE={
  agbalumo(g,s,f){g.fillStyle=f.pop;for(let i=0;i<16;i++){g.save();g.rotate(i/16*TAU);g.beginPath();g.moveTo(0,0);g.lineTo(s*.16,-s*1.55);g.lineTo(-s*.16,-s*1.55);g.fill();g.restore()}},
  zobo(g,s,f){g.fillStyle=f.pop;for(let i=0;i<5;i++){g.save();g.rotate(i/5*TAU);g.beginPath();g.ellipse(0,-s*.95,s*.62,s*.8,0,0,TAU);g.fill();g.restore()}},
@@ -48,5 +48,5 @@ export function mkCan(paint){const can=new THREE.Group();const r=1.06,H=4.1,b=[]
  const B=[[0,-H/2+.22],[.6,-H/2+.12],[.72,-H/2-.03],[.77,-H/2-.03],[.8,-H/2]].map(v=>new THREE.Vector2(...v)),bm=metal.clone();bm.side=2;can.add(new THREE.Mesh(new THREE.LatheGeometry(B,96),bm));
  const s=new THREE.Shape();s.absellipse(0,0,.2,.33,0,TAU);const h=new THREE.Path();h.absellipse(0,-.13,.11,.13,0,TAU);s.holes.push(h);const tab=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.03,bevelSize:.02,bevelThickness:.02,bevelSegments:3,curveSegments:32}),metal);tab.rotation.x=-Math.PI/2;tab.position.set(0,H/2+.08,.1);can.add(tab);can.userData.tab=tab;
  // cold sweat
- const drops=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.02,transparent:true,opacity:.34,clearcoat:1,envMapIntensity:1.6}),420),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
- for(let i=0;i<420;i++){const a=rnd(0,TAU),k=Math.pow(Math.random(),3)*.05+.012;e.set(0,a,0);q.setFromEuler(e);m.compose(new THREE.Vector3(Math.sin(a)*r,rnd(-H/2+.4,H/2-.6),Math.cos(a)*r),q,new THREE.Vector3(k,k*rnd(1,1.7),k*.5));drops.setMatrixAt(i,m)}can.add(drops);return can}
+ const drops=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.02,transparent:true,opacity:.34,clearcoat:1,envMapIntensity:1.6}),small?240:420),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+ for(let i=0;i<(small?240:420);i++){const a=rnd(0,TAU),k=Math.pow(Math.random(),3)*.05+.012;e.set(0,a,0);q.setFromEuler(e);m.compose(new THREE.Vector3(Math.sin(a)*r,rnd(-H/2+.4,H/2-.6),Math.cos(a)*r),q,new THREE.Vector3(k,k*rnd(1,1.7),k*.5));drops.setMatrixAt(i,m)}can.add(drops);return can}
