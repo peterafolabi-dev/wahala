@@ -2,6 +2,10 @@
 
 A concept drink brand, from the can to the checkout. Designed and built by Afolabi Peter. The drink is not on sale and orders are tests.
 
+**Live:** https://drink-wahala.vercel.app
+
+![A WAHALA can among flying agbalumo](src/og.jpg)
+
 ## What it does
 
 - Opens like a fridge, onto a 3D can you can drag and shake until it bursts into the next flavour
