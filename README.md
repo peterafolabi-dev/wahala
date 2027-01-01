@@ -1,22 +1,18 @@
-# WAHALA. Trouble in a can.
+# Wahala
 
-A concept drink brand, from the can to the checkout. Designed and built by Afolabi Peter. The drink is not on sale and orders are tests.
+Fruit sodas from Nigeria: agbalumo, zobo, and lime with a little scotch bonnet. A brand in progress, from the can to the checkout. Designed and built by Afolabi Peter. The drinks are not on sale yet and orders are tests.
 
 **Live:** https://drink-wahala.vercel.app
 
-![A WAHALA can among flying agbalumo](src/og.jpg)
+![A can of Wahala with agbalumo around it](src/og.jpg)
 
 ## What it does
 
-- Opens like a fridge, onto a 3D can you can drag and shake until it bursts into the next flavour
-- Tells each flavour's story as you scroll, with a page for Agbalumo, Zobo and Ata Rodo
-- Lets you drive a danfo through an endless 3D Lagos street, picking up cans and dodging goats, potholes and trailers
-- Lets you design your own can in 3D, make a poster of it, and send it to a friend as a link
-- Plays its own advert, filmed live in the 3D street, with a jingle made in code
-- Has five print posters and a QR code on the back of every can, all pointing at the live site
-- Has a short taste test, a six-can box, delivery prices by Lagos area, and order tracking
-- Has an owner's desk to follow orders, money and cans sold
-- Makes every sound in the browser, with no audio files
+- Shows each can in 3D. Drag it to turn it, or switch the flavor
+- Explains each flavor: taste, ingredients and what to eat with it
+- Builds a box of six in any mix, with delivery prices by Lagos area
+- Works out cans and cartons for weddings, parties, offices and shops
+- Tracks an order, and gives the owner a page to follow orders, money and cans sold
 
 ## Built with
 
@@ -37,5 +33,4 @@ npm test
 | Name | What it is for |
 | --- | --- |
 | `BLOB_READ_WRITE_TOKEN` | Where orders are kept. Ordering stays closed without it. |
-| `OWNER_PASSWORD` | Opens the owner's desk. At least 10 characters. |
-| `PAYSTACK_SECRET_KEY` | Optional. A test key only. |
+| `OWNER_PASSWORD` | Opens the owner's page. At least 10 characters. |
